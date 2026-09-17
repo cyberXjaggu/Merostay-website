@@ -134,11 +134,11 @@ export function SupportCenter() {
     filteredTopics.find((t) => t.id === selectedTopicId) || filteredTopics[0] || helpTopics[0];
 
   return (
-    <section className="bg-white pt-10 pb-16 sm:pb-20 border-b border-slate-100">
+    <section className="bg-white pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pb-20 border-b border-slate-100">
       <div className="container-merostay">
-        {/* 2-Column Support Layout Matching Mockup */}
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column: Heading, Search, Topic Grid & FAQs */}
+        {/* Support Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Main Column */}
           <div className="lg:col-span-7 flex flex-col">
             {/* Eyebrow */}
             <div className="mb-2">
@@ -148,17 +148,57 @@ export function SupportCenter() {
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-dark-navy leading-[1.15] mb-4">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-dark-navy leading-[1.15] mb-2 sm:mb-3">
               We&apos;re Here to Help
             </h1>
 
             {/* Subtitle */}
             <p className="text-sm sm:text-base text-secondary-text leading-relaxed mb-6 max-w-xl">
-              Need help with Merostay? Find answers to common questions or contact our support team.
+              Need help with Merostay? Find answers to common questions or contact our support team directly.
             </p>
 
+            {/* Mobile Prominent Contact Card (visible on mobile for fast access) */}
+            <div className="lg:hidden rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 sm:p-5 mb-6">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-xs">
+                  <Mail className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-dark-navy">Direct Email Support</h3>
+                  <p className="text-xs text-secondary-text">We respond within 24–48 hours.</p>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-indigo-100 bg-white p-3 shadow-2xs">
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="text-sm font-bold text-primary hover:underline truncate min-h-[44px] flex items-center"
+                >
+                  {SUPPORT_EMAIL}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-xs font-semibold text-dark-navy transition-colors shrink-0"
+                  aria-label="Copy support email address"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      <span className="text-emerald-700">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-slate-500" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
             {/* Help Topics Search Bar */}
-            <div className="relative mb-8">
+            <div className="relative mb-6 sm:mb-8">
               <input
                 type="text"
                 value={searchQuery}
@@ -171,7 +211,7 @@ export function SupportCenter() {
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-3.5 top-3 text-xs font-semibold text-slate-400 hover:text-slate-600"
+                  className="absolute right-3.5 top-3 min-h-[32px] px-2 text-xs font-semibold text-slate-400 hover:text-slate-600"
                 >
                   Clear
                 </button>
@@ -179,12 +219,12 @@ export function SupportCenter() {
             </div>
 
             {/* Popular Help Topics Title */}
-            <h2 className="text-base sm:text-lg font-bold text-dark-navy mb-4">
+            <h2 className="text-base sm:text-lg font-bold text-dark-navy mb-3">
               Popular Help Topics
             </h2>
 
             {/* 2x2 Grid of Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 sm:mb-8">
               {filteredTopics.map((topic) => {
                 const Icon = topic.icon;
                 const isSelected = activeTopic.id === topic.id;
@@ -197,7 +237,7 @@ export function SupportCenter() {
                       setOpenFaqIndex(0);
                     }}
                     className={cn(
-                      "flex items-start gap-3 rounded-2xl border p-4 text-left transition-all",
+                      "flex items-start gap-3 rounded-2xl border p-3.5 sm:p-4 text-left transition-all min-h-[48px] active:scale-[0.99]",
                       isSelected
                         ? "border-primary bg-indigo-50/40 shadow-xs ring-1 ring-primary"
                         : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/60"
@@ -205,7 +245,7 @@ export function SupportCenter() {
                   >
                     <div
                       className={cn(
-                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors",
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors mt-0.5",
                         isSelected
                           ? "bg-primary text-white"
                           : "bg-indigo-50 text-primary border border-indigo-100/60"
@@ -226,14 +266,14 @@ export function SupportCenter() {
 
             {/* Selected Topic FAQ List */}
             {activeTopic && (
-              <div className="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-5 sm:p-6">
-                <div className="flex items-center gap-2 mb-4 pb-3 border-b border-slate-200/80">
+              <div className="rounded-2xl border border-slate-200/90 bg-slate-50/50 p-4 sm:p-6">
+                <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-slate-200/80">
                   <span className="text-xs font-bold uppercase tracking-wider text-primary">
                     {activeTopic.title} FAQs
                   </span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {activeTopic.faqs.map((faq, idx) => {
                     const isOpen = openFaqIndex === idx;
                     return (
@@ -244,18 +284,19 @@ export function SupportCenter() {
                         <button
                           type="button"
                           onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                          className="flex w-full items-center justify-between gap-3 p-4 text-left font-semibold text-xs sm:text-sm text-dark-navy hover:text-primary transition-colors"
+                          className="flex w-full items-center justify-between gap-3 p-3.5 sm:p-4 min-h-[48px] text-left font-semibold text-xs sm:text-sm text-dark-navy hover:text-primary transition-colors active:bg-slate-50"
+                          aria-expanded={isOpen}
                         >
                           <span>{faq.q}</span>
                           <ChevronDown
                             className={cn(
-                              "h-4 w-4 text-slate-400 shrink-0 transition-transform",
+                              "h-4 w-4 text-slate-400 shrink-0 transition-transform duration-200",
                               isOpen && "rotate-180 text-primary"
                             )}
                           />
                         </button>
                         {isOpen && (
-                          <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-secondary-text leading-relaxed border-t border-slate-100">
+                          <div className="px-3.5 sm:px-4 pb-4 pt-1 text-xs sm:text-sm text-secondary-text leading-relaxed border-t border-slate-100">
                             {faq.a}
                           </div>
                         )}
@@ -267,23 +308,23 @@ export function SupportCenter() {
             )}
           </div>
 
-          {/* Right Column: Contact Support Card & Before Contacting Checklist */}
+          {/* Right Column: Desktop Contact Card & Checklist */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            {/* Contact Support Card */}
-            <div className="rounded-2xl sm:rounded-3xl border border-indigo-100 bg-indigo-50/30 p-6 sm:p-7 shadow-xs">
+            {/* Desktop Contact Support Card */}
+            <div className="hidden lg:block rounded-3xl border border-indigo-100 bg-indigo-50/30 p-7 shadow-xs">
               <div className="flex items-start gap-3.5 mb-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white shadow-xs">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-base sm:text-lg font-bold text-dark-navy">Contact Support</h3>
+                  <h3 className="text-lg font-bold text-dark-navy">Contact Support</h3>
                   <p className="text-xs text-secondary-text leading-relaxed">
-                    Still need help? Contact us directly.
+                    Still need help? Reach out directly.
                   </p>
                 </div>
               </div>
 
-              {/* Email address callout */}
+              {/* Email callout */}
               <div className="rounded-xl border border-indigo-100 bg-white p-4 shadow-2xs mb-4">
                 <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block mb-1">
                   Support Email
@@ -291,14 +332,14 @@ export function SupportCenter() {
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${SUPPORT_EMAIL}`}
-                    className="text-sm sm:text-base font-bold text-primary hover:text-primary-hover transition-colors truncate"
+                    className="text-base font-bold text-primary hover:underline truncate"
                   >
                     {SUPPORT_EMAIL}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-medium text-dark-navy transition-colors shrink-0"
+                    className="inline-flex items-center gap-1 min-h-[36px] rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 px-2.5 py-1 text-xs font-medium text-dark-navy transition-colors shrink-0"
                     title="Copy email"
                   >
                     {copied ? (
@@ -322,11 +363,11 @@ export function SupportCenter() {
             </div>
 
             {/* Before contacting, please include Checklist Card */}
-            <div className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-slate-50/60 p-6 sm:p-7">
+            <div className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-slate-50/60 p-5 sm:p-7">
               <h3 className="text-sm sm:text-base font-bold text-dark-navy mb-3">
                 Before contacting, please include:
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {checklistItems.map((item, index) => (
                   <li
                     key={index}

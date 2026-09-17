@@ -53,19 +53,20 @@ export function Navbar() {
         "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
         isScrolled
           ? "bg-white/95 backdrop-blur-md border-b border-border shadow-xs"
-          : "bg-white/80 backdrop-blur-sm border-b border-border/60"
+          : "bg-white/85 backdrop-blur-sm border-b border-border/60"
       )}
       role="banner"
     >
       <div className="container-merostay">
-        <div className="flex h-16 items-center justify-between gap-6">
-          {/* Brand Logo */}
+        <div className="flex h-16 items-center justify-between gap-4">
+          {/* Brand Logo - Touch-friendly tap target */}
           <Link
             href="/"
-            className="flex items-center gap-2.5 flex-shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-lg py-1"
+            className="flex items-center gap-2.5 flex-shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-xl py-1 px-1.5 -ml-1.5"
             aria-label="Merostay Home"
+            onClick={closeMobileMenu}
           >
-            <div className="transition-transform duration-200 group-hover:scale-105">
+            <div className="transition-transform duration-200 group-hover:scale-105 active:scale-95">
               <LogoIcon size="md" />
             </div>
             <div className="flex flex-col">
@@ -78,7 +79,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links (hidden on mobile) */}
           <nav
             className="hidden md:flex md:items-center md:gap-1 bg-slate-50/80 px-2 py-1 rounded-full border border-slate-200/80"
             aria-label="Main navigation"
@@ -103,7 +104,7 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Right CTA */}
+          {/* Desktop Right CTA (hidden on mobile) */}
           <div className="hidden md:flex md:items-center md:gap-3">
             <Link href="/download">
               <Button size="md" className="gap-2 shadow-xs hover:shadow-sm font-medium">
@@ -113,46 +114,48 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger Button */}
+          {/* Mobile Menu Toggle Button (Touch target >= 44x44px) */}
           <button
             type="button"
-            className="md:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-secondary-text hover:text-foreground hover:bg-slate-100 border border-slate-200/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="md:hidden inline-flex items-center justify-center h-11 w-11 rounded-xl text-secondary-text hover:text-foreground hover:bg-slate-100 active:bg-slate-200 border border-slate-200/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary select-none shrink-0"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           >
             {isMobileMenuOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
+              <X className="h-6 w-6 text-foreground" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              <Menu className="h-6 w-6 text-foreground" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Backdrop & Drawer */}
+      {/* Mobile Backdrop Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0 top-16 z-40 bg-slate-950/40 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 top-16 z-40 bg-slate-950/40 backdrop-blur-xs md:hidden transition-opacity duration-200"
           onClick={closeMobileMenu}
           aria-hidden="true"
         />
       )}
 
+      {/* Mobile Navigation Drawer Panel */}
       <div
         id="mobile-menu"
         className={cn(
           "md:hidden fixed top-16 left-0 right-0 z-50 bg-white border-b border-border shadow-xl transition-all duration-200 ease-in-out",
           isMobileMenuOpen
-            ? "max-h-[85vh] opacity-100 overflow-y-auto"
+            ? "max-h-[calc(100vh-4rem)] opacity-100 overflow-y-auto"
             : "max-h-0 opacity-0 overflow-hidden pointer-events-none"
         )}
         role="navigation"
         aria-label="Mobile navigation"
       >
-        <div className="container-merostay py-5 space-y-4">
-          <div className="flex flex-col gap-1">
+        <div className="container-merostay py-4 space-y-4">
+          {/* Navigation Links with large touch targets (min 48px height) */}
+          <div className="flex flex-col gap-1.5" role="list">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
               return (
@@ -160,33 +163,34 @@ export function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "flex items-center justify-between px-4 py-3 text-base font-medium rounded-xl transition-colors",
+                    "flex items-center justify-between px-4 min-h-[48px] text-base font-medium rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99]",
                     isActive
-                      ? "bg-primary/10 text-primary font-semibold"
-                      : "text-secondary-text hover:text-foreground hover:bg-slate-50"
+                      ? "bg-primary/10 text-primary font-semibold border border-primary/20"
+                      : "text-secondary-text hover:text-foreground hover:bg-slate-50 active:bg-slate-100"
                   )}
                   aria-current={isActive ? "page" : undefined}
                   onClick={closeMobileMenu}
                 >
-                  <span>{link.label}</span>
-                  {isActive && (
+                  <span className="text-base">{link.label}</span>
+                  {isActive ? (
                     <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                  )}
+                  ) : null}
                 </Link>
               );
             })}
           </div>
 
-          <div className="pt-3 border-t border-border flex flex-col gap-2.5">
-            <Link href="/download" onClick={closeMobileMenu}>
-              <Button fullWidth size="lg" className="gap-2 justify-center">
-                <Smartphone className="h-4 w-4" aria-hidden="true" />
+          {/* Mobile CTA: Get the App */}
+          <div className="pt-3 border-t border-border flex flex-col gap-2.5 pb-2">
+            <Link href="/download" onClick={closeMobileMenu} className="w-full">
+              <Button fullWidth size="lg" className="gap-2 h-12 justify-center text-base shadow-sm">
+                <Smartphone className="h-5 w-5" aria-hidden="true" />
                 <span>Get the App</span>
                 <ArrowUpRight className="h-4 w-4 opacity-70" aria-hidden="true" />
               </Button>
             </Link>
-            <p className="text-center text-xs text-muted-text">
-              Available for Android devices
+            <p className="text-center text-xs text-muted-text font-medium">
+              Official Merostay Android Application
             </p>
           </div>
         </div>

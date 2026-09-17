@@ -23,43 +23,43 @@ const valueCards = [
 
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden bg-white pt-10 pb-16 lg:pt-14 lg:pb-20 border-b border-slate-100">
+    <section className="relative overflow-hidden bg-white pt-6 pb-12 sm:pt-10 sm:pb-16 lg:pt-14 lg:pb-20 border-b border-slate-100">
       <div className="container-merostay">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Mission & Principles */}
           <div className="lg:col-span-6 flex flex-col justify-center">
             {/* Eyebrow */}
-            <div className="mb-3">
+            <div className="mb-2 sm:mb-3">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 ABOUT MEROSTAY
               </span>
             </div>
 
             {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-dark-navy leading-[1.15] mb-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-dark-navy leading-[1.15] mb-3 sm:mb-4">
               Making Accommodation <br className="hidden sm:inline" />
               Simple for Everyone
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-secondary-text leading-relaxed mb-8 max-w-xl">
+            <p className="text-sm sm:text-base lg:text-lg text-secondary-text leading-relaxed mb-6 sm:mb-8 max-w-xl">
               Merostay is a property discovery platform designed to help users find rooms, flats and hostels, and to help property owners connect with genuine seekers.
             </p>
 
             {/* 3 Value Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {valueCards.map((card) => {
                 const Icon = card.icon;
                 return (
                   <div
                     key={card.title}
-                    className="flex flex-col rounded-2xl border border-slate-200/90 bg-slate-50/60 p-4 transition-all hover:bg-slate-50 hover:shadow-xs"
+                    className="flex flex-col rounded-2xl border border-slate-200/90 bg-slate-50/60 p-3.5 sm:p-4 transition-all hover:bg-slate-50 hover:shadow-2xs"
                   >
-                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-primary border border-indigo-100/60">
+                    <div className="mb-2.5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-xl bg-indigo-50 text-primary border border-indigo-100/60">
                       <Icon className="h-4 w-4" />
                     </div>
-                    <h2 className="text-sm font-bold text-dark-navy mb-1">{card.title}</h2>
-                    <p className="text-xs text-secondary-text leading-relaxed">
+                    <h2 className="text-xs sm:text-sm font-bold text-dark-navy mb-0.5">{card.title}</h2>
+                    <p className="text-[11px] sm:text-xs text-secondary-text leading-relaxed">
                       {card.description}
                     </p>
                   </div>
@@ -69,16 +69,16 @@ export function AboutHero() {
           </div>
 
           {/* Right Column: Living Room Image + Quote Overlay */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative mx-auto max-w-lg lg:max-w-none">
+          <div className="lg:col-span-6 relative w-full">
+            <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
               {/* Living Room Image Container */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-100 shadow-xl bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-100 shadow-lg bg-slate-100">
                 <Image
                   src="/images/about-living-room.jpg"
                   alt="Bright modern living room space representing comfortable accommodation"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 50vw"
                   className="object-cover"
                 />
 
@@ -86,17 +86,17 @@ export function AboutHero() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Quote Card Overlay */}
-              <div className="relative -mt-12 sm:-mt-14 mx-4 sm:mx-8 rounded-2xl border border-slate-100/90 bg-white/95 p-5 shadow-2xl backdrop-blur-md">
+              {/* Quote Card Overlay (safe margins on 320px) */}
+              <div className="relative -mt-10 sm:-mt-14 mx-2 sm:mx-6 rounded-2xl border border-slate-100/90 bg-white/95 p-3.5 sm:p-5 shadow-xl backdrop-blur-md">
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-primary border border-indigo-100/60">
-                    <Quote className="h-5 w-5 fill-primary/20" />
+                  <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-primary border border-indigo-100/60">
+                    <Quote className="h-4 w-4 sm:h-5 sm:w-5 fill-primary/20" />
                   </div>
                   <div>
-                    <blockquote className="text-sm sm:text-base font-semibold text-dark-navy leading-snug">
+                    <blockquote className="text-xs sm:text-sm md:text-base font-semibold text-dark-navy leading-snug">
                       &ldquo;A better stay leads to a brighter tomorrow.&rdquo;
                     </blockquote>
-                    <p className="mt-1.5 text-xs text-secondary-text font-medium">
+                    <p className="mt-1 text-[11px] sm:text-xs text-secondary-text font-medium">
                       &mdash; The Merostay Team
                     </p>
                   </div>

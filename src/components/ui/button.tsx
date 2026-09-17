@@ -4,28 +4,28 @@ import { ButtonHTMLAttributes, forwardRef } from "react";
 import { Slot } from "@radix-ui/react-slot";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 select-none",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground hover:bg-primary-hover shadow-sm hover:shadow-md",
+          "bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs hover:shadow-sm active:bg-primary-hover",
         secondary:
-          "bg-secondary text-secondary-foreground border border-border hover:bg-muted hover:border-border",
+          "bg-secondary text-secondary-foreground border border-border hover:bg-muted active:bg-slate-200",
         outline:
-          "border border-border bg-transparent hover:bg-muted",
+          "border border-border bg-transparent hover:bg-muted active:bg-slate-100",
         ghost:
-          "bg-transparent hover:bg-muted",
+          "bg-transparent hover:bg-muted active:bg-slate-100",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
-        link: "text-primary underline-offset-4 hover:underline",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-xs",
+        link: "text-primary underline-offset-4 hover:underline active:opacity-80 p-0 h-auto min-h-0",
       },
       size: {
-        sm: "h-8 px-3 text-xs",
-        md: "h-10 px-4 py-2 text-sm",
-        lg: "h-12 px-6 text-base",
-        xl: "h-14 px-8 text-lg",
-        icon: "h-10 w-10",
+        sm: "min-h-[40px] px-3.5 text-xs sm:min-h-[36px]",
+        md: "min-h-[44px] h-11 sm:h-10 px-4 py-2 text-sm",
+        lg: "min-h-[48px] h-12 px-6 text-base",
+        xl: "min-h-[54px] h-14 px-8 text-lg",
+        icon: "h-11 w-11 min-h-[44px] min-w-[44px] p-0 sm:h-10 sm:w-10",
       },
       fullWidth: {
         true: "w-full",
