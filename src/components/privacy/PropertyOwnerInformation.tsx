@@ -2,59 +2,74 @@ import Link from "next/link";
 
 export function PropertyOwnerInformation() {
   return (
-    <article id="property-owner-information" className="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs">
+    <article
+      id="property-owner-information"
+      className="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs"
+    >
       <h2 className="text-xl sm:text-2xl font-bold text-dark-navy mb-4">
-        6. Property & Owner Information
+        6. Property, Chat &amp; Optional Owner Verification
       </h2>
       <div className="prose prose-slate max-w-none space-y-6 text-secondary-text text-sm sm:text-base leading-relaxed">
-        <p>
-          This section applies to property owners who use the Merostay Android application to manage their listings.
-        </p>
-
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Information Provided by Owners</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Owner &amp; Property Listing Data
+          </h3>
           <p className="mb-3">
-            To create and manage property listings, owners provide the following information:
+            When property owners create or update listings in the Merostay Android
+            application, we store:
           </p>
           <ul className="list-disc list-inside space-y-1.5">
-            <li>Property details (type: room, flat, hostel)</li>
-            <li>Location and address information</li>
-            <li>Property images and photos</li>
-            <li>Pricing and availability information</li>
-            <li>Amenities and property features</li>
-            <li>Owner profile information for listing contact</li>
+            <li>Property category (room, flat, hostel), title, description, monthly rent, and amenities</li>
+            <li>Property location coordinates and address description</li>
+            <li>Property photographs (stored in standard and card-optimized variants)</li>
+            <li>Owner profile name/contact details shown to prospective seekers</li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Listing Management</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Optional Owner Identity Verification (KYC)
+          </h3>
           <p>
-            Owners can edit, update, or remove their listings at any time through the application. Listing information is displayed to users browsing accommodation options on the platform.
+            Landlord identity verification is strictly optional. If an owner
+            chooses to submit identity verification information (such as
+            citizenship or PAN document details and uploaded images), those files
+            are stored in private access-controlled storage (<code>verification-docs</code>),
+            are never displayed publicly to seekers, are restricted to authorized
+            platform moderation review, and are permanently deleted if you delete
+            your account.
           </p>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Verification</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Direct Chat Messages &amp; Attachments
+          </h3>
           <p>
-            Merostay may review listings for completeness and basic accuracy before publication. We do not currently operate a formal verification or certification program for property listings. Users are encouraged to conduct their own due diligence before committing to any rental agreement.
+            Messages and uploaded chat photos between seekers and owners are stored
+            with conversation access restricted strictly to the participating users.
+            If one user deletes their account while the other participant remains
+            active, prior messages sent by the deleted user remain in the other
+            user&rsquo;s inbox labeled <em>&ldquo;Deleted User&rdquo;</em> for
+            conversation continuity; when both participants delete their accounts,
+            the thread and chat attachments are permanently removed.
           </p>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Owner Account Deletion</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Listing &amp; Account Removal
+          </h3>
           <p>
-            Owners can delete their account and all associated listings through the application. The website also provides guidance at the{" "}
-            <Link href="/delete-account" className="text-primary font-medium hover:underline">
+            Owners can edit or delete individual listings in the app or remove
+            their entire account and associated media via{" "}
+            <Link
+              href="/delete-account"
+              className="text-primary font-medium hover:underline"
+            >
               Account Deletion
-            </Link>{" "}
-            page.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Website</h3>
-          <p>
-            The Merostay website does not provide owner registration, listing management, or property submission functionality.
+            </Link>
+            .
           </p>
         </div>
       </div>

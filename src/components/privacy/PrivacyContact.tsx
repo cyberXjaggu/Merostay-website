@@ -4,13 +4,17 @@ import { Mail, LifeBuoy } from "lucide-react";
 
 export function PrivacyContact() {
   return (
-    <article id="privacy-contact" className="scroll-mt-24 rounded-2xl border-2 border-indigo-100 bg-indigo-50/40 p-6 sm:p-8 shadow-xs">
+    <article
+      id="privacy-contact"
+      className="scroll-mt-24 rounded-2xl border-2 border-indigo-100 bg-indigo-50/40 p-6 sm:p-8 shadow-xs"
+    >
       <h2 className="text-xl sm:text-2xl font-bold text-dark-navy mb-4">
         14. Contact Us
       </h2>
       <div className="prose prose-slate max-w-none space-y-4 text-secondary-text text-sm sm:text-base leading-relaxed">
         <p>
-          If you have questions about this Privacy Policy or our data practices, please contact us:
+          If you have questions about this Privacy Policy, your data rights, or
+          account deletion assistance, contact Merostay Support:
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-2">
@@ -31,7 +35,8 @@ export function PrivacyContact() {
         </div>
 
         <p className="pt-3 text-xs text-muted-text border-t border-indigo-100/80">
-          We do not maintain a phone number, physical office address, or social media accounts for support inquiries.
+          Verified support email inquiries are handled directly via{" "}
+          <strong>{SUPPORT_EMAIL}</strong>.
         </p>
       </div>
     </article>

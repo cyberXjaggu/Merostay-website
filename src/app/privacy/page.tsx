@@ -29,7 +29,7 @@ const privacySections = [
   { id: "how-we-use", title: "How We Use Information" },
   { id: "location-information", title: "Location Information" },
   { id: "account-information", title: "Account Information" },
-  { id: "property-owner-information", title: "Property & Owner Information" },
+  { id: "property-owner-information", title: "Property, Chat & Owner Verification" },
   { id: "storage-security", title: "Storage & Security" },
   { id: "third-party-services", title: "Service Providers" },
   { id: "data-retention", title: "Data Retention" },

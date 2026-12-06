@@ -1,45 +1,70 @@
 export function ThirdPartyServices() {
   return (
-    <article id="third-party-services" className="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs">
+    <article
+      id="third-party-services"
+      className="scroll-mt-24 rounded-2xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs"
+    >
       <h2 className="text-xl sm:text-2xl font-bold text-dark-navy mb-4">
-        8. Service Providers & Third Parties
+        8. Service Providers &amp; Third Parties
       </h2>
       <div className="prose prose-slate max-w-none space-y-6 text-secondary-text text-sm sm:text-base leading-relaxed">
         <p>
-          We work with service providers to operate the Merostay platform. These providers process information on our behalf and are contractually obligated to protect it.
+          Merostay relies on trusted infrastructure providers to run the mobile
+          application and public website. We share only the minimum data
+          necessary for these services to operate:
         </p>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Categories of Service Providers</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Infrastructure &amp; SDK Providers
+          </h3>
           <ul className="list-disc list-inside space-y-1.5">
-            <li><strong>Cloud hosting and infrastructure</strong> &mdash; for hosting the application backend, database, and static assets</li>
-            <li><strong>Authentication infrastructure</strong> &mdash; for secure user authentication and session management</li>
-            <li><strong>Database and storage services</strong> &mdash; for storing application data</li>
-            <li><strong>Notification services</strong> &mdash; for delivering push notifications within the Android app (if enabled by the user)</li>
+            <li>
+              <strong>Supabase</strong> &mdash; authentication, PostgreSQL
+              database, real-time messaging, object storage (profiles, listings,
+              chat attachments, optional verification files), and serverless Edge
+              Functions (such as automated account deletion)
+            </li>
+            <li>
+              <strong>Google Firebase Cloud Messaging (FCM)</strong> &mdash;
+              delivering push notifications to registered Android device tokens
+              for incoming messages and property status updates
+            </li>
+            <li>
+              <strong>Google Maps Platform</strong> &mdash; displaying interactive
+              maps and property pin locations within the Android application
+            </li>
+            <li>
+              <strong>OpenStreetMap Nominatim</strong> &mdash; optional place
+              name search and coordinate address geocoding when choosing a
+              listing or discovery location
+            </li>
+            <li>
+              <strong>Vercel</strong> &mdash; hosting the public Merostay website
+              and executing the server-side web deletion request handler over HTTPS
+            </li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">What We Do Not Do</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            What We Do Not Do
+          </h3>
           <ul className="list-disc list-inside space-y-1.5">
-            <li>We do not sell your personal information to third parties.</li>
-            <li>We do not use advertising SDKs or share data with advertising networks.</li>
-            <li>We do not use third-party analytics platforms that track users across other apps or websites.</li>
-            <li>We do not integrate social media login or sharing that would transmit data to social platforms.</li>
+            <li>We do not sell personal data to third parties or data brokers.</li>
+            <li>We do not include third-party advertising SDKs or display ad tracking.</li>
+            <li>We do not track you across unrelated apps or websites.</li>
           </ul>
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Legal Disclosure</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">
+            Legal Disclosures
+          </h3>
           <p>
-            We may disclose information when required by law, regulation, legal process, or governmental request. We may also disclose information to protect our rights, prevent fraud, or enforce our terms of service.
-          </p>
-        </div>
-
-        <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">Website</h3>
-          <p>
-            The Merostay website is hosted on a cloud platform (Vercel). No personal information is collected or processed through the website beyond standard server logs.
+            We may disclose information where required by valid legal process,
+            applicable law, or to protect platform users and prevent fraud or
+            security abuse.
           </p>
         </div>
       </div>

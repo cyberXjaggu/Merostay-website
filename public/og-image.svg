@@ -11,5 +11,5 @@
   <text x="600" y="350" font-family="Inter, system-ui, sans-serif" font-size="24" fill="#475569" text-anchor="middle">Find Your Place</text>
   <rect x="580" y="420" width="40" height="40" rx="10" fill="#4F46E5"/>
   <path d="M590 450L608 468L620 440" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <text x="600" y="520" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#64748B" text-anchor="middle">merostay.com</text>
+  <text x="600" y="520" font-family="Inter, system-ui, sans-serif" font-size="18" fill="#64748B" text-anchor="middle">merostay-website.vercel.app</text>
 </svg>

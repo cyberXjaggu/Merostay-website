@@ -27,8 +27,8 @@ const topics = [
     details: [
       "Authenticate with your verified email address or phone number when logging in.",
       "If you experience access issues, use the built-in account recovery flow in the mobile app.",
-      "To initiate account deletion at any time, navigate to Settings → Account → Delete Account.",
-      "Review our dedicated Account Deletion page for step-by-step guidance on data handling.",
+      "To initiate permanent deletion inside the app, navigate to Profile → Privacy & Security → Delete Account.",
+      "You can also request immediate deletion without reinstalling the app at our /delete-account web portal.",
     ],
   },
   {
@@ -38,7 +38,7 @@ const topics = [
     title: "Finding Rooms, Flats & Hostels",
     description: "Tips on utilizing search, filters, and location features to discover suitable accommodation.",
     details: [
-      "Grant optional approximate location permissions to see accommodations in your immediate area.",
+      "Grant optional foreground location permissions to see nearby accommodations on the map.",
       "Use the search bar to query specific cities, suburbs, or landmarks.",
       "Filter by accommodation type to distinguish between private rooms, full flats, or managed hostels.",
       "Inspect detailed property cards to review published amenities, rates, and stay parameters.",

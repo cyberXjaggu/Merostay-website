@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/constants";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,13 +10,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://merostay.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Merostay - Find Your Perfect Stay",
     template: "%s | Merostay",
   },
   description:
-    "Merostay is your trusted platform for discovering rooms, flats, and hostels. Find verified accommodations with ease.",
+    "Merostay is your trusted platform for discovering rooms, flats, and hostels. Find accommodations with transparent details and direct owner messaging.",
   keywords: [
     "accommodation",
     "rooms",
@@ -42,11 +43,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://merostay.com",
+    url: SITE_URL,
     siteName: "Merostay",
     title: "Merostay - Find Your Perfect Stay",
     description:
-      "Merostay is your trusted platform for discovering rooms, flats, and hostels. Find verified accommodations with ease.",
+      "Merostay is your trusted platform for discovering rooms, flats, and hostels with transparent details and direct chat.",
     images: [
       {
         url: "/og-image.svg",
@@ -62,7 +63,6 @@ export const metadata: Metadata = {
     description:
       "Merostay is your trusted platform for discovering rooms, flats, and hostels.",
     images: ["/og-image.svg"],
-    creator: "@merostay",
   },
   icons: {
     icon: "/favicon.svg",

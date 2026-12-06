@@ -34,9 +34,9 @@ export function OwnerPropertyListings() {
         </div>
 
         <div>
-          <h3 className="text-lg font-semibold text-dark-navy mb-2">No Verification Guarantee</h3>
+          <h3 className="text-lg font-semibold text-dark-navy mb-2">Optional Verification &amp; Review Disclaimers</h3>
           <p>
-            Merostay may review listings for basic completeness before publication. However, Merostay does not operate a formal verification or certification program for property listings. Users are encouraged to conduct their own due diligence before committing to any rental agreement.
+            Merostay may review listings for basic completeness before publication and allows owners to optionally submit identity verification details. However, platform review or badges do not guarantee the legal title, physical condition, or ongoing compliance of any property. Users are encouraged to inspect accommodations directly and conduct their own due diligence before committing to any rental agreement.
           </p>
         </div>
 

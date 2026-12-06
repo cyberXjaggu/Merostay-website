@@ -83,6 +83,10 @@ export const MEROSTAY_BREAKPOINTS = {
   "2xl": "1536px",
 } as const;
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://merostay-website.vercel.app"
+).replace(/\/+$/, "");
+
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
@@ -91,11 +95,11 @@ export const NAV_LINKS = [
   { href: "/terms", label: "Terms" },
 ] as const;
 
-export const SUPPORT_EMAIL = "support@merostay.com" as const;
+export const SUPPORT_EMAIL = "merostay.nepal@gmail.com" as const;
 
-export const PRIVACY_POLICY_LAST_UPDATED = "September 17, 2026" as const;
+export const PRIVACY_POLICY_LAST_UPDATED = "December 6, 2026" as const;
 
-export const TERMS_LAST_UPDATED = "September 17, 2026" as const;
+export const TERMS_LAST_UPDATED = "December 6, 2026" as const;
 
 export const FOOTER_LINKS = {
   navigation: [
@@ -114,17 +118,22 @@ export const FOOTER_LINKS = {
 } as const;
 
 export const ACCOUNT_DELETION_PROCESS = {
-  method: "android-app",
+  method: "android-app-and-web",
   steps: [
-    "Open the Merostay Android app.",
-    "Open Settings.",
-    "Open Account.",
+    "Open the Merostay Android app (or verify ownership directly on the web deletion form above).",
+    "Go to Profile (or Owner Profile).",
+    "Tap Privacy & Security.",
     "Select Delete Account.",
-    "Complete the verification step shown by the app.",
-    "Confirm account deletion.",
+    "Verify your current password (or confirm if signed in with Phone OTP) and acknowledge permanent deletion.",
+    "Tap Permanently Delete My Account to execute immediate erasure.",
   ],
-  verificationNote: "The app may require verification (such as an OTP sent to your registered email or phone number) before proceeding.",
-  fallbackNote: "If you cannot access the account deletion option in the app, contact Merostay Support for assistance.",
+  verificationNote:
+    "Ownership verification via current password (or an active Phone OTP session in the mobile app) is required before account deletion is executed.",
+  fallbackNote:
+    "If you registered solely with Phone OTP and no longer have access to the Android app, email Merostay Support from your registered contact details for verified manual assistance.",
 } as const;
 
-export const GOOGLE_PLAY_URL = "" as const;
+export const GOOGLE_PLAY_URL = (
+  process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL ??
+  "https://play.google.com/store/apps/details?id=com.merostay.merostay"
+).trim();

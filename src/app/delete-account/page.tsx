@@ -5,8 +5,10 @@ import { DeleteAccountView } from "@/components/delete-account/DeleteAccountView
 export const metadata: Metadata = {
   title: "Delete Your Account — Merostay",
   description:
-    "Learn how to delete your Merostay account and understand what happens to your associated personal information.",
+    "Request permanent self-service deletion of your Merostay account and associated personal data via web verification or inside the Android app.",
 };
+
+export const dynamic = "force-dynamic";
 
 export default function DeleteAccountPage() {
   return (

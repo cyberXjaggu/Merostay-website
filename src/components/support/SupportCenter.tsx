@@ -33,7 +33,7 @@ const helpTopics = [
       },
       {
         q: "How do I delete my account?",
-        a: "Account deletion is self-serve in the app under Profile → Settings → Delete Account, or you can email support with your registered email.",
+        a: `You can delete your account directly inside the app under Profile → Privacy & Security → Delete Account, use the verified web portal at /delete-account, or email ${SUPPORT_EMAIL} from your registered contact details.`,
       },
     ],
   },
@@ -73,7 +73,7 @@ const helpTopics = [
       },
       {
         q: "I discovered a technical bug in the app.",
-        a: "Email us at support@merostay.com with your phone model, Android version, and a screenshot or short description of the issue.",
+        a: `Email us at ${SUPPORT_EMAIL} with your phone model, Android version, and a screenshot or short description of the issue.`,
       },
     ],
   },
@@ -88,8 +88,8 @@ const helpTopics = [
         a: "Yes, searching and discovering accommodation on the Merostay Android app is free for seekers.",
       },
       {
-        q: "Does the Merostay website support direct booking?",
-        a: "No, the Merostay website is a static public informational and discovery layer. The complete discovery features live in the Android application.",
+        q: "Does the Merostay website support direct booking or user dashboards?",
+        a: "No, the Merostay website provides public product information, legal documents, support details, and verified web account deletion (/delete-account). Property discovery, listings, and chat live in the Android app.",
       },
       {
         q: "Which regions and cities does Merostay cover?",
