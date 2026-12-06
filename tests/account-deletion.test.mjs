@@ -191,6 +191,10 @@ test("executePublicAccountDeletion synthetic HTTP flow: password grant -> delete
         const token =
           parsedBody.email === "admin.locked@example.com"
             ? "jwt_admin_locked"
+            : parsedBody.email === "busy.user@example.com"
+            ? "jwt_in_progress"
+            : parsedBody.email === "mfa.user@example.com"
+            ? "jwt_mfa_reauth"
             : parsedBody.email === "partial.user@example.com"
             ? "jwt_partial_cleanup"
             : "jwt_fresh_user_token";
@@ -205,7 +209,17 @@ test("executePublicAccountDeletion synthetic HTTP flow: password grant -> delete
         const authHeader = req.headers.authorization || "";
         if (authHeader === "Bearer jwt_admin_locked") {
           res.writeHead(403, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ code: "SOLE_ADMIN_LOCKED", error: "Cannot delete sole admin" }));
+          res.end(JSON.stringify({ code: "SOLE_ADMIN_PROTECTED", error: "Cannot delete sole admin" }));
+          return;
+        }
+        if (authHeader === "Bearer jwt_in_progress") {
+          res.writeHead(409, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ code: "DELETION_IN_PROGRESS", error: "Already running" }));
+          return;
+        }
+        if (authHeader === "Bearer jwt_mfa_reauth") {
+          res.writeHead(401, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ code: "REAUTH_REQUIRED", error: "MFA required" }));
           return;
         }
         if (authHeader === "Bearer jwt_partial_cleanup") {
@@ -288,8 +302,239 @@ test("executePublicAccountDeletion synthetic HTTP flow: password grant -> delete
     );
     assert.equal(adminLocked.status, "error");
     assert.match(adminLocked.message, /sole active administrator/i);
+
+    // 5. Concurrent deletion & MFA reauth rejection codes map cleanly
+    const inProgress = await mod.executePublicAccountDeletion(
+      makeForm({ email: "busy.user@example.com" }),
+      {
+        rateLimitMap: new Map(),
+        config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+      }
+    );
+    assert.equal(inProgress.status, "error");
+    assert.match(inProgress.message, /already in progress/i);
+
+    const mfaReauth = await mod.executePublicAccountDeletion(
+      makeForm({ email: "mfa.user@example.com" }),
+      {
+        rateLimitMap: new Map(),
+        config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+      }
+    );
+    assert.equal(mfaReauth.status, "error");
+    assert.match(mfaReauth.message, /multi-factor/i);
   } finally {
     await new Promise((resolve) => server.close(resolve));
+    cleanup();
+  }
+});
+
+test("CSRF/Origin verification rejects missing or cross-origin headers and accepts trusted hosts", () => {
+  const { mod, cleanup } = loadCompiledDeletionModule();
+  try {
+    assert.equal(mod.verifySameOriginHeaders(null, "merostay-website.vercel.app", null), false);
+    assert.equal(
+      mod.verifySameOriginHeaders("https://evil.example", "merostay-website.vercel.app", null),
+      false
+    );
+    assert.equal(
+      mod.verifySameOriginHeaders("not-a-valid-url", "merostay-website.vercel.app", null),
+      false
+    );
+    assert.equal(
+      mod.verifySameOriginHeaders(
+        "https://merostay-website.vercel.app",
+        "merostay-website.vercel.app",
+        null
+      ),
+      true
+    );
+    assert.equal(
+      mod.verifySameOriginHeaders(
+        "https://merostay-website.vercel.app",
+        "internal-proxy:3000",
+        "merostay-website.vercel.app"
+      ),
+      true
+    );
+  } finally {
+    cleanup();
+  }
+});
+
+test("real hardened delete-account Edge contract interop against sibling worker_logic.ts", async () => {
+  const realWorkerPath = path.resolve("../../Merostay/supabase/functions/delete-account/worker_logic.ts");
+  if (!fs.existsSync(realWorkerPath)) {
+    return;
+  }
+
+  const tmpWorkerDir = fs.mkdtempSync(path.join(os.tmpdir(), "merostay-edge-contract-"));
+  const { mod, cleanup } = loadCompiledDeletionModule();
+
+  try {
+    const cdnPath = path.resolve("../../Merostay/supabase/functions/_shared/cdn_purge.ts");
+    const prog = ts.createProgram([cdnPath, realWorkerPath], {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.CommonJS,
+      moduleResolution: ts.ModuleResolutionKind.Node10,
+      esModuleInterop: true,
+      strict: false,
+      outDir: tmpWorkerDir,
+      rootDir: path.resolve("../../Merostay/supabase/functions"),
+      skipLibCheck: true,
+    });
+    prog.emit();
+    const compiledWorkerPath = path.join(tmpWorkerDir, "delete-account", "worker_logic.js");
+    fs.writeFileSync(
+      compiledWorkerPath,
+      fs.readFileSync(compiledWorkerPath, "utf8").replace(/\.\.\/_shared\/cdn_purge\.ts/g, "../_shared/cdn_purge.js"),
+      "utf8"
+    );
+    const { createDeleteAccountHandler } = require(compiledWorkerPath);
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    function makeFreshJwt(sub, aal = "aal1") {
+      return [
+        Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url"),
+        Buffer.from(
+          JSON.stringify({
+            sub,
+            session_id: "11111111-1111-4111-8111-111111111111",
+            iat: nowSec - 2,
+            exp: nowSec + 300,
+            aal,
+            amr: [{ method: "password", timestamp: nowSec - 1 }],
+          })
+        ).toString("base64url"),
+        "syntheticSig",
+      ].join(".");
+    }
+
+    const USER_OK = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    const USER_PARTIAL = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    const USER_ADMIN = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    const USER_MFA = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+
+    const handler = createDeleteAccountHandler({
+      getCallerFromToken: async (_hdr, tok) => {
+        const claims = JSON.parse(Buffer.from(tok.split(".")[1], "base64url").toString("utf8"));
+        return { userId: claims.sub, error: null };
+      },
+      checkSessionFreshness: async (userId) => ({
+        data: {
+          session_exists: true,
+          is_fresh: true,
+          session_aal: userId === USER_MFA ? "aal2" : "aal1",
+          session_age_seconds: 1,
+        },
+        error: null,
+      }),
+      prepareDeletionJob: async (params) => {
+        if (params.p_target_user_id === USER_ADMIN) {
+          return { data: null, error: { code: "23514", message: "sole active admin" } };
+        }
+        return {
+          data: {
+            job_id: "99999999-8888-4777-8666-555555555555",
+            lease_token: "lease-xyz",
+            target_user_id: params.p_target_user_id,
+            targets:
+              params.p_target_user_id === USER_PARTIAL
+                ? [{ bucket: "property-photos", path: `${USER_PARTIAL}/photo.jpg` }]
+                : [],
+          },
+          error: null,
+        };
+      },
+      renewDeletionLease: async () => ({ ok: true }),
+      globalSignOutByJwt: async () => ({ error: null }),
+      executeDomainCleanup: async () => ({ data: { anonymized_messages: 1 }, error: null }),
+      removeStorageBatch: async () => ({ error: { message: "transient 503" } }),
+      enqueueStorageCleanupJobs: async (jobs) => ({ data: jobs.length, error: null }),
+      deleteAuthUser: async () => ({ error: null }),
+      updateDeletionJob: async () => ({ ok: true }),
+      countOpenQueueItems: async () => 0,
+      authRetryDelayMs: 0,
+    });
+
+    const server = http.createServer((req, res) => {
+      const chunks = [];
+      req.on("data", (c) => chunks.push(c));
+      req.on("end", async () => {
+        const body = Buffer.concat(chunks).toString("utf8");
+        if (req.url === "/auth/v1/token?grant_type=password") {
+          const parsed = JSON.parse(body);
+          const uid =
+            parsed.email === "partial@example.com"
+              ? USER_PARTIAL
+              : parsed.email === "admin@example.com"
+              ? USER_ADMIN
+              : parsed.email === "mfa@example.com"
+              ? USER_MFA
+              : USER_OK;
+          res.writeHead(200, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ access_token: makeFreshJwt(uid) }));
+          return;
+        }
+        if (req.url === "/functions/v1/delete-account") {
+          const edgeReq = new Request(`http://127.0.0.1${req.url}`, {
+            method: req.method,
+            headers: req.headers,
+            body,
+          });
+          const edgeRes = await handler(edgeReq);
+          res.writeHead(edgeRes.status, Object.fromEntries(edgeRes.headers.entries()));
+          res.end(await edgeRes.text());
+          return;
+        }
+        res.writeHead(404);
+        res.end();
+      });
+    });
+
+    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+    const baseUrl = `http://127.0.0.1:${server.address().port}`;
+    try {
+      const ok = await mod.executePublicAccountDeletion(makeForm({ email: "ok@example.com" }), {
+        rateLimitMap: new Map(),
+        config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+      });
+      assert.equal(ok.status, "success");
+      assert.equal(ok.jobReference, "99999999");
+
+      const partial = await mod.executePublicAccountDeletion(
+        makeForm({ email: "partial@example.com" }),
+        {
+          rateLimitMap: new Map(),
+          config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+        }
+      );
+      assert.equal(partial.status, "partial_cleanup");
+
+      const soleAdmin = await mod.executePublicAccountDeletion(
+        makeForm({ email: "admin@example.com" }),
+        {
+          rateLimitMap: new Map(),
+          config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+        }
+      );
+      assert.equal(soleAdmin.status, "error");
+      assert.match(soleAdmin.message, /sole active administrator/i);
+
+      const mfaBlocked = await mod.executePublicAccountDeletion(
+        makeForm({ email: "mfa@example.com" }),
+        {
+          rateLimitMap: new Map(),
+          config: { supabaseUrl: baseUrl, supabaseAnonKey: VALID_ANON_JWT },
+        }
+      );
+      assert.equal(mfaBlocked.status, "error");
+      assert.match(mfaBlocked.message, /multi-factor/i);
+    } finally {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  } finally {
+    fs.rmSync(tmpWorkerDir, { recursive: true, force: true });
     cleanup();
   }
 });

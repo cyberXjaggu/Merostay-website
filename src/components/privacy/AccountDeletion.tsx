@@ -37,20 +37,18 @@ export function AccountDeletion() {
             <li>
               <strong>Inside the Merostay Android App:</strong> Open{" "}
               <strong>Profile &rarr; Privacy &amp; Security &rarr; Delete Account</strong>
-              , confirm your password (or Phone OTP session), and confirm
-              permanent deletion.
+              , confirm your current password, and confirm permanent deletion.
             </li>
             <li>
-              <strong>Phone-Only / Support-Assisted Requests:</strong> If you
-              registered solely using Phone OTP and no longer have the app
-              installed, email{" "}
+              <strong>Support-Assisted Requests:</strong> If you cannot access
+              your registered credentials or need manual assistance, email{" "}
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
                 className="text-primary font-medium hover:underline"
               >
                 {SUPPORT_EMAIL}
               </a>{" "}
-              with your registered phone number.
+              from your registered contact details.
             </li>
           </ol>
         </div>

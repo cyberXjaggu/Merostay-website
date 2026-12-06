@@ -24,7 +24,30 @@ const EMAIL_REGEX = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const CONFIRM_PHRASE = "DELETE MY ACCOUNT";
 const UPSTREAM_TIMEOUT_MS = 20_000;
 
+// NOTE: Per-isolate best-effort throttle only. In serverless deployments (e.g. Vercel /
+// OpenNext isolates), memory is not shared across cold starts or concurrent instances.
+// Distributed abuse protection relies on Supabase Auth upstream limits + WAF rate limiting.
 const defaultAttemptsByAccount = new Map<string, number[]>();
+
+export function verifySameOriginHeaders(
+  originHeader: string | null,
+  hostHeader: string | null,
+  forwardedHostHeader: string | null
+): boolean {
+  if (!originHeader) {
+    return false;
+  }
+  const targetHost = (forwardedHostHeader || hostHeader || "").trim().toLowerCase();
+  if (!targetHost) {
+    return false;
+  }
+  try {
+    const parsedOrigin = new URL(originHeader);
+    return parsedOrigin.host.toLowerCase() === targetHost;
+  } catch {
+    return false;
+  }
+}
 
 function normalizeBaseUrl(rawUrl: string | undefined): string {
   return (rawUrl || "").trim().replace(/\/+$/, "");
@@ -230,7 +253,7 @@ export async function executePublicAccountDeletion(
     ) {
       return {
         status: "error",
-        message: `Verification failed. Check your email and password, or email ${SUPPORT_EMAIL} if you registered with Phone OTP.`,
+        message: `Verification failed. Check your email and password, or contact ${SUPPORT_EMAIL} for manual deletion assistance.`,
       };
     }
 
@@ -269,17 +292,25 @@ export async function executePublicAccountDeletion(
 
     if (!deleteRes.ok || deleteJson.account_deleted !== true) {
       const code = typeof deleteJson.code === "string" ? deleteJson.code : "";
-      if (code === "SOLE_ADMIN_LOCKED") {
+      if (code === "SOLE_ADMIN_PROTECTED" || code === "SOLE_ADMIN_LOCKED") {
         return {
           status: "error",
           message:
             "This account holds sole active administrator safeguards and cannot be self-deleted online.",
         };
       }
+      if (code === "DELETION_IN_PROGRESS") {
+        return {
+          status: "error",
+          message:
+            "Account deletion is already in progress. Please wait a moment and check again before retrying.",
+        };
+      }
       if (code === "REAUTH_REQUIRED") {
         return {
           status: "error",
-          message: "Fresh authentication is required before account deletion. Please retry.",
+          message:
+            `Fresh authentication or multi-factor verification is required before account deletion. Please delete inside the Android app or email ${SUPPORT_EMAIL}.`,
         };
       }
       return {

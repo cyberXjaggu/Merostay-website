@@ -22,7 +22,7 @@ export function AccountInformation() {
           </h3>
           <ul className="list-disc list-inside space-y-1.5">
             <li><strong>Email address</strong> &mdash; used for sign-up confirmation, sign-in, password recovery, and web deletion verification</li>
-            <li><strong>Phone number</strong> &mdash; used when signing in via Phone OTP or as profile/listing contact information</li>
+            <li><strong>Phone number</strong> &mdash; optionally provided as profile or property listing contact information</li>
             <li><strong>Name &amp; profile photo</strong> &mdash; displayed in your profile and in owner/seeker chats</li>
             <li><strong>Authentication tokens &amp; passwords</strong> &mdash; passwords are cryptographically hashed by Supabase Auth; sessions use short-lived access tokens stored securely on-device</li>
             <li><strong>Push device tokens</strong> &mdash; active Firebase Cloud Messaging tokens associated with signed-in devices, marked inactive on logout</li>

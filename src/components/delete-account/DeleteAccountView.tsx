@@ -29,7 +29,7 @@ const inAppSteps = [
     step: 3,
     title: "Verify & Confirm Immediate Deletion",
     description:
-      "Re-authenticate with your current password (or confirm on an active Phone OTP session), check the confirmation box, and submit.",
+      "Re-authenticate with your current password (required to confirm an active email-and-password session), check the confirmation box, and submit.",
   },
 ];
 
@@ -179,26 +179,27 @@ export function DeleteAccountView() {
             </div>
           </div>
 
-          {/* Right Column: Phone OTP Help, Processing Notes & Caution */}
+          {/* Right Column: Support Assistance, Processing Notes & Caution */}
           <div className="lg:col-span-4 flex flex-col gap-4 sm:gap-5 lg:sticky lg:top-24">
             <div className="rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 sm:p-6 shadow-2xs">
               <div className="flex items-center gap-2.5 mb-2 sm:mb-3 text-primary">
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
                 <h3 className="text-sm sm:text-base font-bold text-dark-navy">
-                  Phone OTP or Locked Accounts?
+                  Cannot Sign In or Locked Account?
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-secondary-text leading-relaxed mb-4">
-                If you registered solely via Phone OTP without setting an email
-                and password and no longer have the Android app installed, email{" "}
+                Email-and-password authentication is active for Merostay accounts.
+                If you cannot access your password or need manual verification
+                (for example, on an archived Phone-OTP or locked account), email{" "}
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
                   className="font-semibold text-primary hover:underline break-all"
                 >
                   {SUPPORT_EMAIL}
                 </a>{" "}
-                with your registered phone number so our team can verify
-                ownership and process manual erasure.
+                from your registered contact details so our team can assist after
+                ownership verification.
               </p>
               <a
                 href={`mailto:${SUPPORT_EMAIL}?subject=Account%20Deletion%20Request`}

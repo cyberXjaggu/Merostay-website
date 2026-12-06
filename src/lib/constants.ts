@@ -124,13 +124,13 @@ export const ACCOUNT_DELETION_PROCESS = {
     "Go to Profile (or Owner Profile).",
     "Tap Privacy & Security.",
     "Select Delete Account.",
-    "Verify your current password (or confirm if signed in with Phone OTP) and acknowledge permanent deletion.",
+    "Verify your current password and acknowledge permanent deletion.",
     "Tap Permanently Delete My Account to execute immediate erasure.",
   ],
   verificationNote:
-    "Ownership verification via current password (or an active Phone OTP session in the mobile app) is required before account deletion is executed.",
+    "Ownership verification via your current password is required before account deletion is executed.",
   fallbackNote:
-    "If you registered solely with Phone OTP and no longer have access to the Android app, email Merostay Support from your registered contact details for verified manual assistance.",
+    "If you cannot access your password or need manual verification assistance, email Merostay Support from your registered contact details.",
 } as const;
 
 export const GOOGLE_PLAY_URL = (
