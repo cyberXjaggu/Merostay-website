@@ -5,71 +5,99 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-inter: "Inter", "system-ui", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-inter: var(--font-inter), "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-sans: var(--font-inter);
   --font-heading: var(--font-inter);
 
-  --color-primary: #4F46E5;
-  --color-primary-hover: #4338CA;
-  --color-primary-light: #EEF2FF;
+  --color-primary: #134FD7;
+  --color-primary-hover: #0E3DA8;
+  --color-primary-light: #EEF4FF;
   --color-primary-foreground: #FFFFFF;
 
-  --color-dark-navy: #0F172A;
-  --color-secondary-text: #475569;
-  --color-muted-text: #64748B;
+  --color-dark-navy: #101F3F;
+  --color-secondary-text: #485E78;
+  --color-muted-text: #51657F;
+  --color-focus-ring: #C45300;
+  --color-check-green: #00725D;
 
   --color-background: #FFFFFF;
-  --color-foreground: #0F172A;
+  --color-foreground: #101F3F;
   --color-card: #FFFFFF;
-  --color-card-foreground: #0F172A;
+  --color-card-foreground: #101F3F;
   --color-popover: #FFFFFF;
-  --color-popover-foreground: #0F172A;
+  --color-popover-foreground: #101F3F;
 
-  --color-secondary: #F8FAFC;
-  --color-secondary-foreground: #0F172A;
-  --color-muted: #F1F5F9;
-  --color-muted-foreground: #64748B;
-  --color-accent: #EEF2FF;
-  --color-accent-foreground: #4F46E5;
-  --color-destructive: #DC2626;
+  --color-secondary: #F3F7FD;
+  --color-secondary-foreground: #101F3F;
+  --color-muted: #EEF4FF;
+  --color-muted-foreground: #485E78;
+  --color-accent: #EEF4FF;
+  --color-accent-foreground: #134FD7;
+  --color-destructive: #C81E1E;
   --color-destructive-foreground: #FFFFFF;
-  --color-border: #E2E8F0;
-  --color-input: #E2E8F0;
-  --color-ring: #4F46E5;
+  --color-border: #DCE4F0;
+  --color-input: #DCE4F0;
+  --color-ring: #C45300;
 
-  --color-success: #16A34A;
-  --color-warning: #F59E0B;
-  --color-error: #DC2626;
+  --color-success: #00725D;
+  --color-warning: #B45309;
+  --color-error: #C81E1E;
 
-  --radius: 0.5rem;
-  --radius-sm: calc(var(--radius) * 0.75);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 1.5);
-  --radius-xl: calc(var(--radius) * 2);
-  --radius-2xl: calc(var(--radius) * 2.5);
-  --radius-3xl: calc(var(--radius) * 3);
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
     box-sizing: border-box;
   }
-  body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    -webkit-tap-highlight-color: transparent;
-  }
+
   html {
     @apply font-sans scroll-smooth;
     text-size-adjust: 100%;
     -webkit-text-size-adjust: 100%;
   }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+  }
+
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
 }
 
 @layer utilities {
   .container-merostay {
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1160px] px-4 sm:px-6 lg:px-8;
   }
   .section-merostay {
     @apply py-12 sm:py-16 lg:py-20;
@@ -80,13 +108,22 @@
   .text-balance {
     text-wrap: balance;
   }
+  .text-pretty {
+    text-wrap: pretty;
+  }
   .touch-target {
     min-height: 44px;
     min-width: 44px;
   }
+  .hero-sky {
+    background: linear-gradient(148deg, #FFFFFF 8%, #F2F7FF 52%, #E3F0FF 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   ::before,
   ::after {

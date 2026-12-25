@@ -1,38 +1,26 @@
-"use client";
-
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Smartphone, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { GooglePlayButton } from "@/components/ui/GooglePlayButton";
 
 export function SupportCTA() {
   return (
-    <section className="py-16 sm:py-20 bg-slate-900 text-white border-t border-slate-800">
+    <section className="bg-dark-navy py-12 sm:py-16 text-white">
       <div className="container-merostay">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-400 mb-6 ring-1 ring-indigo-500/20">
-            <Smartphone className="h-6 w-6" aria-hidden="true" />
-          </div>
-
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-4">
-            Looking for accommodation?
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] text-white">
+            Explore Merostay on Android
           </h2>
-
-          <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl mx-auto">
-            Get the full discovery experience on your Android phone. Explore rooms, flats, and hostels with verified details.
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-slate-200">
+            Browse rooms, flats and hostels, check owner-supplied amenities and message owners directly inside the Android app.
           </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
-            <Link href="/download">
-              <Button size="lg" className="w-full sm:w-auto gap-2 bg-indigo-600 hover:bg-indigo-500 text-white px-8">
-                <Smartphone className="h-5 w-5" aria-hidden="true" />
-                <span>Get the Android App</span>
-              </Button>
-            </Link>
-            <Link href="/about">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto gap-2 border-slate-700 text-white hover:bg-slate-800">
-                <span>Learn About Merostay</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+          <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+            <GooglePlayButton variant="primary" />
+            <Link
+              href="/about"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-600 px-6 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors"
+            >
+              <span>About Merostay</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

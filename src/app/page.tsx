@@ -1,27 +1,37 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { MainLayout } from "@/components/layout/MainLayout";
-import { Hero } from "@/components/home/Hero";
-import { Categories } from "@/components/home/Categories";
-import { WhyMerostay } from "@/components/home/WhyMerostay";
-import { AppShowcase } from "@/components/home/AppShowcase";
-import { HowItWorks } from "@/components/home/HowItWorks";
-import { SupportCTA } from "@/components/home/SupportCTA";
+import { HomeExperience } from "@/components/home/HomeExperience";
+import { HomeFaqs } from "@/components/home/HomeFaqs";
+import { getValidatedPlayStore } from "@/lib/play-store";
+import { generateQrSvgData } from "@/lib/qr";
+import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Merostay — Find Your Place",
+  title: {
+    absolute: "Merostay — Find your next home in Nepal",
+  },
   description:
-    "Discover rooms, flats and hostels with Merostay. Explore accommodation through a simple and user-friendly experience.",
+    "Explore rooms, flats and hostels across Nepal in the Merostay Android app. Compare monthly rent, check the map and message owners directly.",
+  alternates: {
+    canonical: SITE_URL,
+  },
 };
 
 export default function HomePage() {
+  const playStore = getValidatedPlayStore();
+  const qrData =
+    playStore.isValid && playStore.href
+      ? generateQrSvgData(playStore.href)
+      : null;
+
   return (
     <MainLayout>
-      <Hero />
-      <Categories />
-      <WhyMerostay />
-      <AppShowcase />
-      <HowItWorks />
-      <SupportCTA />
+      <HomeExperience
+        playStoreUrl={playStore.href}
+        playStoreValid={playStore.isValid}
+        qrData={qrData}
+      />
+      <HomeFaqs />
     </MainLayout>
   );
 }

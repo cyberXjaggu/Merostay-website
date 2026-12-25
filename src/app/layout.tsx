@@ -12,19 +12,20 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Merostay - Find Your Perfect Stay",
+    default: "Merostay — Find your next home in Nepal",
     template: "%s | Merostay",
   },
   description:
-    "Merostay is your trusted platform for discovering rooms, flats, and hostels. Find accommodations with transparent details and direct owner messaging.",
+    "Explore rooms, flats and hostels across Nepal in the Merostay Android app. Compare monthly rent, check the map and message owners directly.",
   keywords: [
-    "accommodation",
-    "rooms",
-    "flats",
-    "hostels",
-    "property discovery",
-    "rental",
-    "student housing",
+    "Merostay",
+    "Nepal accommodation",
+    "rooms in Nepal",
+    "flats in Nepal",
+    "hostels in Nepal",
+    "Butwal rooms",
+    "rental discovery",
+    "student housing Nepal",
   ],
   authors: [{ name: "Merostay" }],
   creator: "Merostay",
@@ -45,38 +46,30 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: "Merostay",
-    title: "Merostay - Find Your Perfect Stay",
+    title: "Merostay — Find your next home in Nepal",
     description:
-      "Merostay is your trusted platform for discovering rooms, flats, and hostels with transparent details and direct chat.",
+      "Explore rooms, flats and hostels across Nepal in the Merostay Android app. Compare monthly rent, check the map and message owners directly.",
     images: [
       {
-        url: "/og-image.svg",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Merostay - Find Your Perfect Stay",
+        alt: "Merostay — Find your next home in Nepal",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Merostay - Find Your Perfect Stay",
+    title: "Merostay — Find your next home in Nepal",
     description:
-      "Merostay is your trusted platform for discovering rooms, flats, and hostels.",
-    images: ["/og-image.svg"],
-  },
-  icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon-16x16.svg",
-    apple: "/apple-touch-icon.svg",
+      "Rooms, flats and hostels across Nepal on the Merostay Android app.",
+    images: ["/og-image.png"],
   },
   manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-    { media: "(prefers-color-scheme: dark)", color: "#0F172A" },
-  ],
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -88,16 +81,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} data-scroll-behavior="smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+    <html
+      lang="en"
+      className={`${inter.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         {children}
       </body>
     </html>

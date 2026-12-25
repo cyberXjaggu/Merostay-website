@@ -127,7 +127,7 @@ export function LegalLayout({
           </div>
 
           {/* Right Column: Title, Callout Card, & Verbatim Content */}
-          <main className="lg:col-span-8 flex flex-col max-w-prose lg:max-w-none">
+          <div className="lg:col-span-8 flex flex-col max-w-prose lg:max-w-none">
             {/* Header Area */}
             <div className="mb-6 pb-5 sm:pb-6 border-b border-slate-100">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600 mb-3 border border-slate-200/80">
@@ -147,27 +147,27 @@ export function LegalLayout({
             </div>
 
             {/* Highlight Callout Card */}
-            <div className="mb-8 rounded-2xl border border-indigo-100 bg-indigo-50/40 p-4 sm:p-5 flex items-start gap-3.5">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-primary">
+            <div className="mb-8 rounded-2xl border border-[#D4E1F5] bg-primary-light/60 p-4 sm:p-5 flex items-start gap-3.5">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-primary border border-[#D4E1F5]">
                 {calloutType === "privacy" ? (
-                  <Shield className="h-5 w-5" />
+                  <Shield className="h-5 w-5" aria-hidden="true" />
                 ) : (
-                  <FileQuestion className="h-5 w-5" />
+                  <FileQuestion className="h-5 w-5" aria-hidden="true" />
                 )}
               </div>
               <div>
-                <h3 className="text-sm font-bold text-dark-navy mb-1">
+                <p className="text-sm font-bold text-dark-navy mb-1">
                   {calloutType === "privacy"
                     ? "Your privacy matters to us."
                     : "Have questions?"}
-                </h3>
+                </p>
                 <p className="text-xs sm:text-sm text-secondary-text leading-relaxed">
                   If you have any questions about this{" "}
                   {calloutType === "privacy" ? "Privacy Policy" : "Terms & Conditions"}, please
                   contact us at{" "}
                   <a
                     href={`mailto:${SUPPORT_EMAIL}`}
-                    className="font-semibold text-primary hover:underline min-h-[44px] inline-flex items-center"
+                    className="inline-block max-w-full font-semibold text-primary underline underline-offset-4 hover:text-primary-hover break-words"
                   >
                     {SUPPORT_EMAIL}
                   </a>
@@ -180,7 +180,7 @@ export function LegalLayout({
             <div className="space-y-8 sm:space-y-10 text-secondary-text text-sm sm:text-base leading-relaxed">
               {children}
             </div>
-          </main>
+          </div>
         </div>
       </div>
     </div>
