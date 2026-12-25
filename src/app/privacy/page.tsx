@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { LegalLayout } from "@/components/layout/LegalLayout";
-import { PRIVACY_POLICY_LAST_UPDATED } from "@/lib/constants";
+import { PRIVACY_POLICY_LAST_UPDATED, SITE_URL } from "@/lib/constants";
 import { PrivacyIntroduction } from "@/components/privacy/PrivacyIntroduction";
 import { InformationWeCollect } from "@/components/privacy/InformationWeCollect";
 import { HowWeUseInformation } from "@/components/privacy/HowWeUseInformation";
@@ -18,9 +18,12 @@ import { PolicyChanges } from "@/components/privacy/PolicyChanges";
 import { PrivacyContact } from "@/components/privacy/PrivacyContact";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Merostay",
+  title: "Privacy Policy",
   description:
     "Read the Merostay Privacy Policy to understand how information is handled across the Merostay website and Android application.",
+  alternates: {
+    canonical: `${SITE_URL}/privacy`,
+  },
 };
 
 const privacySections = [

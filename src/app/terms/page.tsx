@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { LegalLayout } from "@/components/layout/LegalLayout";
-import { TERMS_LAST_UPDATED } from "@/lib/constants";
+import { TERMS_LAST_UPDATED, SITE_URL } from "@/lib/constants";
 import { AcceptanceOfTerms } from "@/components/terms/AcceptanceOfTerms";
 import { UsingMerostay } from "@/components/terms/UsingMerostay";
 import { UserAccounts } from "@/components/terms/UserAccounts";
@@ -17,9 +17,12 @@ import { GoverningLaw } from "@/components/terms/GoverningLaw";
 import { TermsContact } from "@/components/terms/TermsContact";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Merostay",
+  title: "Terms & Conditions",
   description:
-    "Read the Merostay Terms of Service for information about using the Merostay website and Android application.",
+    "Read the Merostay Terms & Conditions for information about using the Merostay website and Android application.",
+  alternates: {
+    canonical: `${SITE_URL}/terms`,
+  },
 };
 
 const termsSections = [
